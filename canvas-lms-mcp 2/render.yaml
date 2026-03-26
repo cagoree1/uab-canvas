@@ -1,0 +1,21 @@
+# Render.com deployment configuration
+# Deploy at: https://dashboard.render.com/new/web
+
+services:
+  - type: web
+    name: canvas-lms-mcp
+    runtime: node
+    plan: free           # upgrade to "starter" for always-on (no sleep)
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: CANVAS_BASE_URL
+        sync: false      # set manually in Render dashboard
+      - key: CANVAS_API_TOKEN
+        sync: false      # set manually in Render dashboard
+      - key: MCP_SECRET
+        generateValue: true   # Render auto-generates a secure random value
+      - key: NODE_ENV
+        value: production
+    healthCheckPath: /health
+    autoDeploy: true
